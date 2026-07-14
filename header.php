@@ -18,10 +18,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<?php wp_head(); ?>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<?php
+	// SEO meta tags (description, keywords, canonical, OG, Twitter Cards) are output via inc/seo.php.
+	// JSON-LD structured data (Organization, BreadcrumbList, FAQ, Article) is also output via inc/seo.php.
+	wp_head();
+	?>
 </head>
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
+
+	<!-- Skip to main content link for accessibility -->
+	<a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( 'Skip to main content', 'stackmar' ); ?></a>
 
 	<!-- Scroll Progress Bar -->
 	<div id="scroll-progress" aria-hidden="true"></div>

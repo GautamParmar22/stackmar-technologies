@@ -12,10 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main>
+<main id="main-content">
 	<!-- Blog Page Header / Hero Banner -->
 	<section class="hero-section inner-page-hero d-flex align-items-center py-5">
 		<div class="container text-center pt-5" data-aos="fade-up" data-aos-duration="1000">
+			<?php stackmar_breadcrumbs( 'Blog' ); ?>
 			<span class="badge-custom"><i class="bi bi-journal-text"></i> <?php esc_html_e( 'Our Blog', 'stackmar' ); ?></span>
 			<h1 class="hero-title text-gradient display-4 mb-3"><?php esc_html_e( 'Engineering Insights', 'stackmar' ); ?></h1>
 			<p class="hero-subtitle text-muted max-w-600 mx-auto">
@@ -38,7 +39,7 @@ get_header();
 								<div>
 									<?php if ( has_post_thumbnail() ) : ?>
 										<div class="mb-3 overflow-hidden rounded" style="max-height: 220px;">
-											<?php the_post_thumbnail( 'blog-thumb', array( 'class' => 'img-fluid w-100' ) ); ?>
+											<?php the_post_thumbnail( 'blog-thumb', array( 'class' => 'img-fluid w-100', 'alt' => esc_attr( get_the_title() ) ) ); ?>
 										</div>
 									<?php endif; ?>
 									

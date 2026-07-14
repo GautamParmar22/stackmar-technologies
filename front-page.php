@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main>
+<main id="main-content">
 	<!-- Hero Section -->
 	<section id="hero" class="hero-section d-flex align-items-center">
 		<div class="container">

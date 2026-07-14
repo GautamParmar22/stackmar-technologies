@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main>
+<main id="main-content">
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -22,6 +22,7 @@ get_header();
 		<!-- Post Hero Banner -->
 		<section class="hero-section inner-page-hero d-flex align-items-center py-5">
 			<div class="container text-center pt-5" data-aos="fade-up" data-aos-duration="1000">
+				<?php stackmar_breadcrumbs( get_the_title() ); ?>
 				<span class="badge-custom">
 					<i class="bi bi-tag-fill"></i>
 					<?php
@@ -52,7 +53,7 @@ get_header();
 						<article id="post-<?php the_ID(); ?>" <?php post_class( 'premium-card bg-white p-4 p-md-5 entry-content' ); ?>>
 							<?php if ( has_post_thumbnail() ) : ?>
 								<div class="mb-4 overflow-hidden rounded shadow-sm">
-									<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid w-100' ) ); ?>
+									<?php the_post_thumbnail( 'large', array( 'class' => 'img-fluid w-100', 'alt' => esc_attr( get_the_title() ) ) ); ?>
 								</div>
 							<?php endif; ?>
 

@@ -186,6 +186,7 @@ p {
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+
 .navbar-custom.scrolled .nav-link {
     color: rgba(255, 255, 255, 0.8);
 }
@@ -262,6 +263,23 @@ section {
     position: relative;
     overflow: hidden;
 }
+
+/* --- Inner Page Hero --- */
+.inner-page-hero {
+    padding-top: 120px;
+    padding-bottom: 70px;
+    min-height: 420px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(54, 209, 196, 0.18), transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(24, 182, 179, 0.14), transparent 48%),
+        var(--color-light);
+}
+
+/* Ensure anchor scrolling doesn’t hide content behind sticky header */
+html {
+    scroll-padding-top: 96px;
+}
+
 
 .section-bg-light {
     background-color: var(--color-light);
