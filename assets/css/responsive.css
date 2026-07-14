@@ -125,6 +125,12 @@ p, .nav-link, button, input, textarea {
     section {
         padding: 50px 0;
     }
+
+    .inner-page-hero {
+        min-height: auto;
+        padding-top: 110px;
+        padding-bottom: 45px;
+    }
     
     .badge-custom {
         font-size: 0.75rem;
@@ -140,4 +146,17 @@ p, .nav-link, button, input, textarea {
         flex-direction: column;
         gap: 0.75rem;
     }
+
+    /* Avoid horizontal overflow from mockups/padding */
+    .hero-illustration,
+    .hero-blob {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .footer-premium {
+        padding-top: 60px;
+        padding-bottom: 20px;
+    }
 }
+

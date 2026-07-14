@@ -20,3 +20,6 @@ require_once STACKMAR_THEME_DIR . '/inc/setup.php';
 
 // Styles and scripts enqueue setup.
 require_once STACKMAR_THEME_DIR . '/inc/enqueue.php';
+
+// SEO functions (meta tags, OG, Twitter Cards, JSON-LD, breadcrumbs).
+require_once STACKMAR_THEME_DIR . '/inc/seo.php';

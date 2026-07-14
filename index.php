@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="primary" class="site-main mt-5 pt-5">
+<main id="main-content" class="site-main mt-5 pt-5">
 	<div class="container my-5 py-5">
 		<div class="row">
 			<div class="col-lg-8 mx-auto">

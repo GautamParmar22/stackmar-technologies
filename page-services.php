@@ -12,10 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main>
+<main id="main-content">
 	<!-- Page Header / Hero Banner -->
 	<section class="hero-section inner-page-hero d-flex align-items-center py-5">
 		<div class="container text-center pt-5" data-aos="fade-up" data-aos-duration="1000">
+			<?php stackmar_breadcrumbs( 'Services' ); ?>
 			<span class="badge-custom"><i class="bi bi-gear-wide-connected"></i> <?php esc_html_e( 'Our Capabilities', 'stackmar' ); ?></span>
 			<h1 class="hero-title text-gradient display-4 mb-3"><?php esc_html_e( 'Solutions Built for Performance', 'stackmar' ); ?></h1>
 			<p class="hero-subtitle text-muted max-w-600 mx-auto">
