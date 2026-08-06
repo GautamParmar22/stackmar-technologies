@@ -62,6 +62,32 @@ if ( has_custom_logo() ) {
 					<?php
 				}
 				?>
+				<!-- Standalone Dark Mode Toggle -->
+				<div class="ms-lg-3 d-flex align-items-center justify-content-center py-2 py-lg-0">
+					<button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+						<i class="bi bi-moon-stars-fill"></i>
+					</button>
+				</div>
+				<script>
+					document.addEventListener('DOMContentLoaded', () => {
+						const toggleBtn = document.getElementById('darkModeToggle');
+						if (!toggleBtn) return;
+						
+						const updateIcon = () => {
+							const isDark = document.body.classList.contains('dark-mode');
+							toggleBtn.innerHTML = isDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
+						};
+						
+						updateIcon();
+						
+						toggleBtn.addEventListener('click', () => {
+							const isDark = document.body.classList.toggle('dark-mode');
+							document.documentElement.classList.toggle('dark-mode', isDark);
+							localStorage.setItem('darkMode', isDark);
+							updateIcon();
+						});
+					});
+				</script>
 			</div>
 		</div>
 	</nav>

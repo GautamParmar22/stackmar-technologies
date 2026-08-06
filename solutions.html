@@ -64,6 +64,17 @@
         ]
     }
     </script>
+    <script>
+        (function() {
+            const savedMode = localStorage.getItem('darkMode');
+            if (savedMode === 'true' || (!savedMode && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-mode');
+                document.addEventListener('DOMContentLoaded', () => {
+                    document.body.classList.add('dark-mode');
+                });
+            }
+        })();
+    </script>
 </head>
 <body>
 
@@ -94,6 +105,32 @@
                             </a>
                         </li>
                     </ul>
+                    <!-- Standalone Dark Mode Toggle -->
+                    <div class="ms-lg-3 d-flex align-items-center justify-content-center py-2 py-lg-0">
+                        <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </button>
+                    </div>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', () => {
+                            const toggleBtn = document.getElementById('darkModeToggle');
+                            if (!toggleBtn) return;
+                            
+                            const updateIcon = () => {
+                                const isDark = document.body.classList.contains('dark-mode');
+                                toggleBtn.innerHTML = isDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
+                            };
+                            
+                            updateIcon();
+                            
+                            toggleBtn.addEventListener('click', () => {
+                                const isDark = document.body.classList.toggle('dark-mode');
+                                document.documentElement.classList.toggle('dark-mode', isDark);
+                                localStorage.setItem('darkMode', isDark);
+                                updateIcon();
+                            });
+                        });
+                    </script>
                 </div>
             </div>
         </nav>
@@ -116,9 +153,18 @@
         <!-- Solutions List Section -->
         <section class="section-bg-light py-5">
             <div class="container py-4">
-                <div class="row g-4">
+                
+                <!-- Filter Pills -->
+                <div class="filter-pills" data-aos="fade-up" data-aos-duration="800">
+                    <button class="filter-pill active" data-filter="all">All Blueprints</button>
+                    <button class="filter-pill" data-filter="ecommerce">WooCommerce</button>
+                    <button class="filter-pill" data-filter="shopify">Shopify</button>
+                    <button class="filter-pill" data-filter="wordpress">WordPress</button>
+                </div>
+
+                <div class="row g-4 position-relative">
                     <!-- Showcase Item 1 -->
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800">
+                    <div class="col-lg-4 col-md-6 case-study-card" data-category="ecommerce" data-aos="fade-up" data-aos-duration="800">
                         <div class="premium-card bg-white h-100 d-flex flex-column justify-content-between">
                             <div>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -135,7 +181,7 @@
                     </div>
 
                     <!-- Showcase Item 2 -->
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="col-lg-4 col-md-6 case-study-card" data-category="shopify" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
                         <div class="premium-card bg-white h-100 d-flex flex-column justify-content-between">
                             <div>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -152,7 +198,7 @@
                     </div>
 
                     <!-- Showcase Item 3 -->
-                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="col-lg-4 col-md-6 case-study-card" data-category="wordpress" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
                         <div class="premium-card bg-white h-100 d-flex flex-column justify-content-between">
                             <div>
                                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -168,6 +214,31 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Filter Script -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const pills = document.querySelectorAll('.filter-pill');
+                        const cards = document.querySelectorAll('.case-study-card');
+                        
+                        pills.forEach(pill => {
+                            pill.addEventListener('click', () => {
+                                pills.forEach(p => p.classList.remove('active'));
+                                pill.classList.add('active');
+                                
+                                const filterValue = pill.getAttribute('data-filter');
+                                
+                                cards.forEach(card => {
+                                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                                        card.classList.remove('filtered-out');
+                                    } else {
+                                        card.classList.add('filtered-out');
+                                    }
+                                });
+                            });
+                        });
+                    });
+                </script>
             </div>
         </section>
     </main>

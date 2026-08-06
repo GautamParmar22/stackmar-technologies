@@ -66,6 +66,17 @@
         ]
     }
     </script>
+    <script>
+        (function() {
+            const savedMode = localStorage.getItem('darkMode');
+            if (savedMode === 'true' || (!savedMode && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-mode');
+                document.addEventListener('DOMContentLoaded', () => {
+                    document.body.classList.add('dark-mode');
+                });
+            }
+        })();
+    </script>
 </head>
 <body>
 
@@ -96,6 +107,32 @@
                             </a>
                         </li>
                     </ul>
+                    <!-- Standalone Dark Mode Toggle -->
+                    <div class="ms-lg-3 d-flex align-items-center justify-content-center py-2 py-lg-0">
+                        <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </button>
+                    </div>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', () => {
+                            const toggleBtn = document.getElementById('darkModeToggle');
+                            if (!toggleBtn) return;
+                            
+                            const updateIcon = () => {
+                                const isDark = document.body.classList.contains('dark-mode');
+                                toggleBtn.innerHTML = isDark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
+                            };
+                            
+                            updateIcon();
+                            
+                            toggleBtn.addEventListener('click', () => {
+                                const isDark = document.body.classList.toggle('dark-mode');
+                                document.documentElement.classList.toggle('dark-mode', isDark);
+                                localStorage.setItem('darkMode', isDark);
+                                updateIcon();
+                            });
+                        });
+                    </script>
                 </div>
             </div>
         </nav>
@@ -177,6 +214,157 @@
                 </div>
             </div>
         </section>
+
+        <!-- Platform Selector Section -->
+        <section class="py-5" id="platform-selector-section">
+            <div class="container py-4">
+                <div class="text-center mb-5" data-aos="fade-up" data-aos-duration="1000">
+                    <span class="badge-custom"><i class="bi bi-compass"></i> Interactive Guide</span>
+                    <h2 class="mb-3">Find Your Ideal Technology Stack</h2>
+                    <p class="text-muted max-w-600 mx-auto">Answer 3 simple questions to determine the best platform for your launch.</p>
+                </div>
+                
+                <div class="selector-card" data-aos="fade-up" data-aos-duration="1000">
+                    <!-- Question Step 1 -->
+                    <div class="selector-step" data-step="1">
+                        <div class="selector-question">1. What is your primary business goal?</div>
+                        <div class="selector-options">
+                            <button class="selector-option-btn" data-val="ecommerce">
+                                <span>Sell products online (eCommerce)</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                            <button class="selector-option-btn" data-val="services">
+                                <span>Promote services & capture leads</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                            <button class="selector-option-btn" data-val="custom">
+                                <span>Build a custom software / SaaS product</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Step 2 -->
+                    <div class="selector-step d-none" data-step="2">
+                        <div class="selector-question">2. What is your expected monthly traffic scale?</div>
+                        <div class="selector-options">
+                            <button class="selector-option-btn" data-val="small">
+                                <span>Under 5,000 visitors (Early Stage)</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                            <button class="selector-option-btn" data-val="medium">
+                                <span>5,000 to 50,000 visitors (Growth Stage)</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                            <button class="selector-option-btn" data-val="large">
+                                <span>50,000+ visitors (Enterprise Scale)</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Step 3 -->
+                    <div class="selector-step d-none" data-step="3">
+                        <div class="selector-question">3. What is your dashboard management preference?</div>
+                        <div class="selector-options">
+                            <button class="selector-option-btn" data-val="managed">
+                                <span>Fully managed host / Code-free maintenance</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                            <button class="selector-option-btn" data-val="custom">
+                                <span>Bespoke custom controls & database ownership</span>
+                                <i class="bi bi-arrow-right-short"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendation Step -->
+                    <div class="selector-recommendation" id="recommendationBlock">
+                        <div class="recommendation-badge" id="recommendationTitle">Laravel</div>
+                        <h4 class="mb-3 text-dark" id="recommendationHeadline">Custom Enterprise Architecture</h4>
+                        <p class="text-muted mb-4" id="recommendationDesc">Best for complex web portals, custom SaaS frameworks, and highly bespoke databases.</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn-premium btn-premium-secondary" id="restartSelectorBtn">Start Over <i class="bi bi-arrow-counterclockwise"></i></button>
+                            <a href="contact.html" class="btn-premium btn-premium-primary">Talk to Architect <i class="bi bi-chat-square-text"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Platform Selector Script -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const steps = document.querySelectorAll('.selector-step');
+                const recBlock = document.getElementById('recommendationBlock');
+                const recTitle = document.getElementById('recommendationTitle');
+                const recHeadline = document.getElementById('recommendationHeadline');
+                const recDesc = document.getElementById('recommendationDesc');
+                const restartBtn = document.getElementById('restartSelectorBtn');
+                
+                let answers = { goal: '', scale: '', preference: '' };
+                let currentStep = 1;
+                
+                const showStep = (stepNum) => {
+                    steps.forEach(s => s.classList.add('d-none'));
+                    recBlock.classList.remove('active');
+                    
+                    if (stepNum <= steps.length) {
+                        document.querySelector(`.selector-step[data-step="${stepNum}"]`).classList.remove('d-none');
+                    } else {
+                        evaluateRecommendation();
+                    }
+                };
+                
+                // Add event listeners to options buttons
+                steps.forEach(step => {
+                    const stepNum = parseInt(step.getAttribute('data-step'));
+                    const buttons = step.querySelectorAll('.selector-option-btn');
+                    
+                    buttons.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const val = btn.getAttribute('data-val');
+                            if (stepNum === 1) answers.goal = val;
+                            if (stepNum === 2) answers.scale = val;
+                            if (stepNum === 3) answers.preference = val;
+                            
+                            currentStep++;
+                            showStep(currentStep);
+                        });
+                    });
+                });
+                
+                const evaluateRecommendation = () => {
+                    recBlock.classList.add('active');
+                    
+                    if (answers.goal === 'custom') {
+                        recTitle.textContent = 'Laravel';
+                        recHeadline.textContent = 'Bespoke Software Architecture';
+                        recDesc.textContent = 'Our custom Laravel setup provides complete databases control, custom logic engines, and absolute scaling freedom for SaaS applications.';
+                    } else if (answers.goal === 'ecommerce') {
+                        if (answers.scale === 'large' || answers.preference === 'custom') {
+                            recTitle.textContent = 'WooCommerce';
+                            recHeadline.textContent = 'High-Growth Custom Shop';
+                            recDesc.textContent = 'WooCommerce gives you complete control over transaction structures, custom plugins, and zero platform listing fees.';
+                        } else {
+                            recTitle.textContent = 'Shopify';
+                            recHeadline.textContent = 'Smooth & Managed Launch';
+                            recDesc.textContent = 'Shopify is ideal for fast retail storefront rollouts, offering standard checkouts, automated taxes, and zero server maintenance.';
+                        }
+                    } else {
+                        recTitle.textContent = 'WordPress';
+                        recHeadline.textContent = 'Dynamic Brand Showcase';
+                        recDesc.textContent = 'Perfect for lead generation, content management, and localized SEO setups—built using custom Gutenberg performance templates.';
+                    }
+                };
+                
+                restartBtn.addEventListener('click', () => {
+                    answers = { goal: '', scale: '', preference: '' };
+                    currentStep = 1;
+                    showStep(currentStep);
+                });
+            });
+        </script>
     </main>
 
     <!-- Footer -->
