@@ -19,6 +19,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<script>
+		(function() {
+			const savedMode = localStorage.getItem('darkMode');
+			if (savedMode === 'true' || (!savedMode && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+				document.documentElement.classList.add('dark-mode');
+				document.addEventListener('DOMContentLoaded', () => {
+					document.body.classList.add('dark-mode');
+				});
+			}
+		})();
+	</script>
 	<?php
 	// SEO meta tags (description, keywords, canonical, OG, Twitter Cards) are output via inc/seo.php.
 	// JSON-LD structured data (Organization, BreadcrumbList, FAQ, Article) is also output via inc/seo.php.

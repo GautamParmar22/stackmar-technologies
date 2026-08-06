@@ -87,6 +87,157 @@ get_header();
 			</div>
 		</div>
 	</section>
+
+	<!-- Platform Selector Section -->
+	<section class="py-5" id="platform-selector-section">
+		<div class="container py-4">
+			<div class="text-center mb-5" data-aos="fade-up" data-aos-duration="1000">
+				<span class="badge-custom"><i class="bi bi-compass"></i> <?php esc_html_e( 'Interactive Guide', 'stackmar' ); ?></span>
+				<h2 class="mb-3"><?php esc_html_e( 'Find Your Ideal Technology Stack', 'stackmar' ); ?></h2>
+				<p class="text-muted max-w-600 mx-auto"><?php esc_html_e( 'Answer 3 simple questions to determine the best platform for your launch.', 'stackmar' ); ?></p>
+			</div>
+			
+			<div class="selector-card" data-aos="fade-up" data-aos-duration="1000">
+				<!-- Question Step 1 -->
+				<div class="selector-step" data-step="1">
+					<div class="selector-question"><?php esc_html_e( '1. What is your primary business goal?', 'stackmar' ); ?></div>
+					<div class="selector-options">
+						<button class="selector-option-btn" data-val="ecommerce">
+							<span><?php esc_html_e( 'Sell products online (eCommerce)', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+						<button class="selector-option-btn" data-val="services">
+							<span><?php esc_html_e( 'Promote services & capture leads', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+						<button class="selector-option-btn" data-val="custom">
+							<span><?php esc_html_e( 'Build a custom software / SaaS product', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+					</div>
+				</div>
+				
+				<!-- Question Step 2 -->
+				<div class="selector-step d-none" data-step="2">
+					<div class="selector-question"><?php esc_html_e( '2. What is your expected monthly traffic scale?', 'stackmar' ); ?></div>
+					<div class="selector-options">
+						<button class="selector-option-btn" data-val="small">
+							<span><?php esc_html_e( 'Under 5,000 visitors (Early Stage)', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+						<button class="selector-option-btn" data-val="medium">
+							<span><?php esc_html_e( '5,000 to 50,000 visitors (Growth Stage)', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+						<button class="selector-option-btn" data-val="large">
+							<span><?php esc_html_e( '50,000+ visitors (Enterprise Scale)', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+					</div>
+				</div>
+				
+				<!-- Question Step 3 -->
+				<div class="selector-step d-none" data-step="3">
+					<div class="selector-question"><?php esc_html_e( '3. What is your dashboard management preference?', 'stackmar' ); ?></div>
+					<div class="selector-options">
+						<button class="selector-option-btn" data-val="managed">
+							<span><?php esc_html_e( 'Fully managed host / Code-free maintenance', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+						<button class="selector-option-btn" data-val="custom">
+							<span><?php esc_html_e( 'Bespoke custom controls & database ownership', 'stackmar' ); ?></span>
+							<i class="bi bi-arrow-right-short"></i>
+						</button>
+					</div>
+				</div>
+				
+				<!-- Recommendation Step -->
+				<div class="selector-recommendation" id="recommendationBlock">
+					<div class="recommendation-badge" id="recommendationTitle">Laravel</div>
+					<h4 class="mb-3 text-dark" id="recommendationHeadline"><?php esc_html_e( 'Custom Enterprise Architecture', 'stackmar' ); ?></h4>
+					<p class="text-muted mb-4" id="recommendationDesc"><?php esc_html_e( 'Best for complex web portals, custom SaaS frameworks, and highly bespoke databases.', 'stackmar' ); ?></p>
+					<div class="d-flex justify-content-center gap-3">
+						<button class="btn-premium btn-premium-secondary" id="restartSelectorBtn"><?php esc_html_e( 'Start Over', 'stackmar' ); ?> <i class="bi bi-arrow-counterclockwise"></i></button>
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn-premium btn-premium-primary"><?php esc_html_e( 'Talk to Architect', 'stackmar' ); ?> <i class="bi bi-chat-square-text"></i></a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	<!-- Platform Selector Script -->
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const steps = document.querySelectorAll('.selector-step');
+			const recBlock = document.getElementById('recommendationBlock');
+			const recTitle = document.getElementById('recommendationTitle');
+			const recHeadline = document.getElementById('recommendationHeadline');
+			const recDesc = document.getElementById('recommendationDesc');
+			const restartBtn = document.getElementById('restartSelectorBtn');
+			
+			let answers = { goal: '', scale: '', preference: '' };
+			let currentStep = 1;
+			
+			const showStep = (stepNum) => {
+				steps.forEach(s => s.classList.add('d-none'));
+				recBlock.classList.remove('active');
+				
+				if (stepNum <= steps.length) {
+					document.querySelector(`.selector-step[data-step="${stepNum}"]`).classList.remove('d-none');
+				} else {
+					evaluateRecommendation();
+				}
+			};
+			
+			// Add event listeners to options buttons
+			steps.forEach(step => {
+				const stepNum = parseInt(step.getAttribute('data-step'));
+				const buttons = step.querySelectorAll('.selector-option-btn');
+				
+				buttons.forEach(btn => {
+					btn.addEventListener('click', () => {
+						const val = btn.getAttribute('data-val');
+						if (stepNum === 1) answers.goal = val;
+						if (stepNum === 2) answers.scale = val;
+						if (stepNum === 3) answers.preference = val;
+						
+						currentStep++;
+						showStep(currentStep);
+					});
+				});
+			});
+			
+			const evaluateRecommendation = () => {
+				recBlock.classList.add('active');
+				
+				if (answers.goal === 'custom') {
+					recTitle.textContent = 'Laravel';
+					recHeadline.textContent = 'Bespoke Software Architecture';
+					recDesc.textContent = 'Our custom Laravel setup provides complete databases control, custom logic engines, and absolute scaling freedom for SaaS applications.';
+				} else if (answers.goal === 'ecommerce') {
+					if (answers.scale === 'large' || answers.preference === 'custom') {
+						recTitle.textContent = 'WooCommerce';
+						recHeadline.textContent = 'High-Growth Custom Shop';
+						recDesc.textContent = 'WooCommerce gives you complete control over transaction structures, custom plugins, and zero platform listing fees.';
+					} else {
+						recTitle.textContent = 'Shopify';
+						recHeadline.textContent = 'Smooth & Managed Launch';
+						recDesc.textContent = 'Shopify is ideal for fast retail storefront rollouts, offering standard checkouts, automated taxes, and zero server maintenance.';
+					}
+				} else {
+					recTitle.textContent = 'WordPress';
+					recHeadline.textContent = 'Dynamic Brand Showcase';
+					recDesc.textContent = 'Perfect for lead generation, content management, and localized SEO setups—built using custom Gutenberg performance templates.';
+				}
+			};
+			
+			restartBtn.addEventListener('click', () => {
+				answers = { goal: '', scale: '', preference: '' };
+				currentStep = 1;
+				showStep(currentStep);
+			});
+		});
+	</script>
 </main>
 
 <?php

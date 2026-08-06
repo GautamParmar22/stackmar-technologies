@@ -28,13 +28,40 @@ get_header();
 	<!-- Archive List Grid -->
 	<section class="section-bg-light py-5">
 		<div class="container py-4">
-			<div class="row g-4">
+			
+			<!-- Filter Pills -->
+			<div class="filter-pills" data-aos="fade-up" data-aos-duration="800">
+				<button class="filter-pill active" data-filter="all"><?php esc_html_e( 'All Blueprints', 'stackmar' ); ?></button>
+				<?php
+				$categories = get_terms( array(
+					'taxonomy'   => 'category',
+					'hide_empty' => true,
+				) );
+				if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) {
+					foreach ( $categories as $category ) {
+						// GP - 06-08-2026 print category filter button
+						printf(
+							'<button class="filter-pill" data-filter="%s">%s</button>',
+							esc_attr( $category->slug ),
+							esc_html( $category->name )
+						);
+					}
+				}
+				?>
+			</div>
+
+			<div class="row g-4 position-relative">
 				<?php if ( have_posts() ) : ?>
 					<?php
 					while ( have_posts() ) :
 						the_post();
+						$cat_slug = 'wordpress';
+						$post_categories = get_the_terms( get_the_ID(), 'category' );
+						if ( ! empty( $post_categories ) && ! is_wp_error( $post_categories ) ) {
+							$cat_slug = $post_categories[0]->slug;
+						}
 						?>
-						<div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800">
+						<div class="col-lg-4 col-md-6 case-study-card" data-category="<?php echo esc_attr( $cat_slug ); ?>" data-aos="fade-up" data-aos-duration="800">
 							<div class="premium-card bg-white h-100 d-flex flex-column justify-content-between">
 								<div>
 									<div class="d-flex justify-content-between align-items-center mb-3">
@@ -81,6 +108,31 @@ get_header();
 					</div>
 				<?php endif; ?>
 			</div>
+
+			<!-- Filter Script -->
+			<script>
+				document.addEventListener('DOMContentLoaded', () => {
+					const pills = document.querySelectorAll('.filter-pill');
+					const cards = document.querySelectorAll('.case-study-card');
+					
+					pills.forEach(pill => {
+						pill.addEventListener('click', () => {
+							pills.forEach(p => p.classList.remove('active'));
+							pill.classList.add('active');
+							
+							const filterValue = pill.getAttribute('data-filter');
+							
+							cards.forEach(card => {
+								if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+									card.classList.remove('filtered-out');
+								} else {
+									card.classList.add('filtered-out');
+								}
+							});
+						});
+					});
+				});
+			</script>
 		</div>
 	</section>
 </main>
