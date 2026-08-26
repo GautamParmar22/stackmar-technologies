@@ -185,6 +185,7 @@ function stackmar_output_organization_schema() {
 		"slogan": "<?php echo esc_js( 'Premium Software Development & eCommerce Solutions' ); ?>",
 		"contactPoint": {
 			"@type": "ContactPoint",
+			"telephone": "+91-9909814116",
 			"email": "info@stackmartechnologies.com",
 			"contactType": "customer service"
 		}

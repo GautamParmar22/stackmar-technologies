@@ -46,6 +46,20 @@ get_header();
 							</div>
 						</div>
 						
+						<!-- GP - 26-08-2026 Mobile / WhatsApp contact details -->
+						<div class="premium-card bg-white d-flex gap-3 align-items-center m-0">
+							<div class="premium-card-icon m-0 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink:0;">
+								<i class="bi bi-whatsapp"></i>
+							</div>
+							<div>
+								<h6 class="mb-0 text-muted"><?php esc_html_e( 'Mobile / WhatsApp', 'stackmar' ); ?></h6>
+								<div class="d-flex align-items-center gap-2">
+									<a href="tel:+919909814116" class="fw-bold text-dark text-decoration-none">+91 9909814116</a>
+									<a href="https://wa.me/919909814116" target="_blank" rel="noopener noreferrer" class="badge bg-success text-white text-decoration-none"><i class="bi bi-whatsapp me-1"></i><?php esc_html_e( 'Chat', 'stackmar' ); ?></a>
+								</div>
+							</div>
+						</div>
+
 						<div class="premium-card bg-white d-flex gap-3 align-items-center m-0">
 							<div class="premium-card-icon m-0 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink:0;">
 								<i class="bi bi-clock-fill"></i>
