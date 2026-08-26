@@ -15,7 +15,7 @@ jobs:
       - name: 🚚 Get latest code
         uses: actions/checkout@v4
 
-      - name: 📂 Sync files to cPanel FTP
+      - name: 📂 Sync files to Hostinger FTP
         uses: SamKirsch/ftp-deploy-action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -23,3 +23,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           protocol: ftp
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+
