@@ -1,5 +1,5 @@
-# GP - 26-08-2026 GitHub Actions deployment workflow for preview.stackmartechnologies.com
-name: Deploy to preview.stackmartechnologies.com
+# GP - 26-08-2026 GitHub Actions deployment workflow for support.stackmartechnologies.com
+name: Deploy to support.stackmartechnologies.com
 
 on:
   push:
